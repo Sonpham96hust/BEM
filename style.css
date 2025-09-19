@@ -1,0 +1,151 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+
+body{
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #f4f4f5;
+}
+
+body > div {
+  margin: auto;
+}
+
+
+.toast{
+    display: flex;
+    align-items: center;
+    background-color: #fff;
+    border-radius: 2px;
+    padding: 10px 0px;
+    border-left: 4px solid;
+    box-shadow: 0 5px 8px rgba(0, 0, 0, 0.08);
+    position: relative;
+    min-width: 500px;
+    transition: all linear 0.3s;
+}
+
+@keyframes slideInLeft{
+    from{
+        opacity: 0;
+        transform: translateX(calc(100% + 32px));
+    }
+    to{
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeOut{
+    to{
+        opacity: 0;
+    }
+}
+
+.toast__icon{
+    font-size: 24px;
+}
+
+.toast + .toast{
+    margin-top: 24px;
+}
+
+.toast__success{
+    border-color: #47d864;
+}
+
+.toast__success .toast__icon{
+    color: #47d864;
+}
+
+.toast__info{
+    border-color: #2f86eb;
+}
+
+.toast__info .toast__icon{
+    color: #2f86ed;
+}
+.toast__warning{
+    border-color: #ffc021;
+}
+
+.toast__warning .toast__icon{
+    color: #ffc021;
+}
+
+.toast__error{
+    border-color: #ff623d;
+}
+
+.toast__body{
+    flex-grow: 1;
+}
+
+.toast__error .toast__icon{
+    color: #ff623d;
+}
+.toast__title{
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+}
+
+.toast__msg{
+    font-size: 14px;
+    color: #888;
+    margin-top: 4px;
+}
+
+.toast__icon,
+.toast__close{
+    padding: 0 16px;
+
+}
+
+.toast__close{
+    font-size: 20px;
+    color: rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    position: absolute;
+    right: 0;
+}
+
+#toast{
+    position: fixed;
+    top: 32px;
+    right: 32px;
+}
+
+.btn{
+    border-radius: 50px;
+    display: inline-block;
+    background-color: transparent;
+    color: #333;
+    border: none;
+    padding: 12px 48px;
+    cursor: pointer;
+    min-width: 120px;
+    transition: opacity .2s ease;
+    text-decoration: none;
+}
+
+.btn:hover{
+    opacity: 0.8;
+}
+
+.btn + .btn{
+    margin-left: 50px;
+}
+
+.btn__success{
+    background-color: #47d864;
+}
+
+.btn__error{
+    background-color: #ff623d;
+}
